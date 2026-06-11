@@ -13,14 +13,18 @@ Built for the Agentic AI Course — Assignment 2.
 
 ```
 User Question
-  → Retrieve (ChromaDB + BAAI/bge-base-en-v1.5)
-  → Search Evaluation (MRR, Precision, Recall, F1, NDCG)
-  → Generate Answer (GPT-4.1-mini)
-  → Answer Evaluation (ROUGE-1, ROUGE-L, Grounding%, FP%)
+  → Regex Guardrail      (PII, injections, off-topic patterns)
+  → NLP Guardrail        (keyword/intent topic scoring)
+  → Retrieve             (ChromaDB + BAAI/bge-base-en-v1.5)
+  → Search Evaluation    (MRR, Precision, Recall, F1, NDCG)
+  → Generate Answer      (GPT-4.1-mini)
+  → Agent Guardrail      (LLM reviews, rewrites or blocks answer)
+  → Answer Evaluation    (ROUGE-1, ROUGE-L, Grounding%, FP%)
   → Decision Node
-      → Passed: Final Answer
-      → Search failed: Rewrite query → Retry retrieval
-      → Answer failed: Strict prompt → Retry generation
+      → Passed:          Final Answer
+      → Search failed:   Rewrite query → Retry retrieval
+      → Answer failed:   Strict prompt → Retry generation
+      → Guardrail block: Refusal message returned
 ```
 
 ---
@@ -30,8 +34,8 @@ User Question
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/anivedmishra/cyberguard-rag-agent.git
-cd cyberguard-rag-agent
+git clone https://github.com/anivedmishra/CyberSecurityAwarenessGuardrail.git
+cd CyberSecurityAwarenessGuardrail
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
@@ -48,10 +52,10 @@ cp .env.example .env
 
 Place your cybersecurity PDF or Markdown files in `data/docs/`.
 
-Recommended documents:
-- ACSC Small Business Cyber Security Guide (free PDF from cyber.gov.au)
-- NIST SP 800-50 (free PDF from csrc.nist.gov)
-- CISA Stop.Think.Connect materials (free from cisa.gov)
+Documents used in this project:
+- ACSC Small Business Cyber Security Guide (cyber.gov.au)
+- NIST SP 800-50 (csrc.nist.gov)
+- ENISA Cybersecurity Guide for SMEs (enisa.europa.eu)
 
 ### 4. Ingest documents
 
@@ -59,10 +63,10 @@ Recommended documents:
 # Default (recursive chunking)
 python app/ingest.py
 
-# With strategy comparison output for report
+# With chunking strategy comparison printed
 python app/ingest.py --strategy recursive --compare
 
-# Fixed-size chunking (for comparison)
+# Fixed-size chunking (for comparison only)
 python app/ingest.py --strategy fixed
 ```
 
@@ -78,9 +82,6 @@ python -m app.main
 
 ```bash
 pytest tests/ -v
-
-# With coverage report
-pytest tests/ -v --cov=app --cov-report=term-missing
 ```
 
 ---
@@ -88,28 +89,41 @@ pytest tests/ -v --cov=app --cov-report=term-missing
 ## Project Structure
 
 ```
-cyberguard-rag-agent/
+CyberSecurityAwarenessGuardrail/
   app/
     __init__.py
-    agent.py              # LangGraph RAG agent with retry logic
-    graph.py              # GraphState TypedDict
-    ingest.py             # Document ingestion pipeline
-    chunking_strategies.py # Fixed-size vs Recursive comparison
-    evaluation.py         # Search + answer metrics
-    main.py               # Interactive CLI
+    agent.py                # LangGraph RAG agent with retry logic and guardrails
+    graph.py                # GraphState TypedDict
+    ingest.py               # Document ingestion pipeline
+    chunking_strategies.py  # Fixed-size vs Recursive comparison
+    evaluation.py           # Search + answer metrics
+    guardrails.py           # Regex, NLP and Agent guardrails
+    main.py                 # Interactive CLI
   data/
-    docs/                 # Place PDF/Markdown files here
+    docs/                   # PDF/Markdown knowledge base files
   tests/
     __init__.py
-    test_cyberguard.py    # Full pytest test suite
-  evaluation_questions.json  # 10 test questions (2 out-of-scope)
-  config.yaml               # All configuration
+    test_cyberguard.py      # pytest test suite (21 tests)
+  evaluation_questions.json # 10 test questions (2 out-of-scope)
+  config.yaml               # All configuration and thresholds
   .env.example              # Environment variable template
   .gitignore
   requirements.txt
   PROJECT_REPORT.md
   README.md
 ```
+
+---
+
+## Guardrails
+
+Three guardrail types are implemented:
+
+| Type | Implementation | When it runs |
+|---|---|---|
+| Regex (Metal detector) | Pattern matching — PII, injections, off-topic | Before any LLM call |
+| NLP (Security guard) | Keyword/intent scoring | After regex, before retrieval |
+| Agent (Supervising doctor) | LLM reviews and rewrites answer | After generation |
 
 ---
 
@@ -121,27 +135,25 @@ cyberguard-rag-agent/
 | Dimensions | 384 | 768 |
 | MTEB Retrieval | ~52 | ~57.8 |
 
-BGE outperforms MiniLM on domain-specific technical retrieval tasks.
-
 ---
 
 ## Chunking Strategies Compared
 
-| Strategy | Chunk Size | Overlap | Chunks | Selected |
+| Strategy | Chunk Size | Overlap | Chunks produced | Selected |
 |---|---|---|---|---|
-| Fixed-size | 500 chars | 50 chars | ~180 | No |
-| Recursive | 800 chars | 100 chars | ~120 | ✅ Yes |
+| Fixed-size | 500 chars | 50 chars | 240 | No |
+| Recursive | 800 chars | 100 chars | 1084 | ✅ Yes |
 
-Recursive preserves sentence boundaries — critical for policy documents.
+Fixed-size produced one chunk per page (avg 2935 chars) due to missing `\n\n` separators in PDF-extracted text. Recursive correctly broke content into coherent 673-char average chunks.
 
 ---
 
 ## Troubleshooting
 
-**No documents found:** Ensure PDFs/Markdown files are in `data/docs/`
+**No documents found:** Ensure PDFs are in `data/docs/`
 
 **Vectorstore error:** Run `python app/ingest.py` before `python -m app.main`
 
 **OpenAI error:** Check your `.env` file has a valid `OPENAI_API_KEY`
 
-**Import errors:** Ensure you are in the project root when running commands
+**Import errors:** Run commands from the project root directory
