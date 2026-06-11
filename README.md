@@ -2,7 +2,7 @@
 
 A LangGraph-powered Retrieval-Augmented Generation agent that answers
 cybersecurity awareness questions from a curated knowledge base.
-Built for the Agentic AI Course — Assignment 2.
+Built for the Agentic AI Course — Assignment 6.
 
 **Student:** Anived Mishra
 **Use Case:** Cybersecurity Awareness Assistant
