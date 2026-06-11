@@ -1,0 +1,33 @@
+# Core LangChain and LangGraph
+langchain==0.3.13
+langchain-core==0.3.28
+langchain-community==0.3.13
+langchain-text-splitters==0.3.3
+langgraph==0.2.59
+
+# Vector Database
+chromadb==0.5.23
+
+# Embeddings — CHANGED to BAAI/bge-base-en-v1.5
+sentence-transformers==3.3.1
+
+# PDF Processing
+pypdf==5.1.0
+
+# LLM Provider
+langchain-openai==0.2.14
+
+# Answer Evaluation
+rouge-score==0.1.2
+
+# Configuration
+pyyaml==6.0.2
+python-dotenv==1.0.1
+
+# Utilities
+tqdm==4.67.1
+colorama==0.4.6
+
+# Testing
+pytest==8.3.3
+pytest-cov==6.0.0

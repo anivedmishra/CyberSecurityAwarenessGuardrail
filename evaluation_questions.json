@@ -1,0 +1,72 @@
+[
+  {
+    "id": "Q01",
+    "question": "What is phishing and how can employees recognise a phishing email?",
+    "reference_answer": "Phishing is a social engineering attack where attackers impersonate legitimate organisations to steal credentials or install malware. Employees can recognise phishing emails by checking for urgency, mismatched sender addresses, suspicious links, and requests for sensitive information.",
+    "relevant_sources": ["acsc_small_business_guide.pdf", "nist_sp800_50.pdf"],
+    "in_knowledge_base": true
+  },
+  {
+    "id": "Q02",
+    "question": "What are the recommended password hygiene practices for employees?",
+    "reference_answer": "Recommended practices include using long passphrases of at least 12 characters, not reusing passwords across accounts, enabling multi-factor authentication, and using a password manager.",
+    "relevant_sources": ["acsc_small_business_guide.pdf", "nist_sp800_50.pdf"],
+    "in_knowledge_base": true
+  },
+  {
+    "id": "Q03",
+    "question": "What steps should an employee take when they suspect a cybersecurity incident?",
+    "reference_answer": "Employees should immediately report the incident to their IT or security team, avoid clicking further links, disconnect the affected device from the network if instructed, and preserve evidence by not shutting down the machine.",
+    "relevant_sources": ["nist_sp800_50.pdf", "cisa_stop_think_connect.pdf"],
+    "in_knowledge_base": true
+  },
+  {
+    "id": "Q04",
+    "question": "What is multi-factor authentication and why is it important?",
+    "reference_answer": "Multi-factor authentication (MFA) requires users to verify their identity using two or more factors such as a password and a one-time code. It significantly reduces the risk of account compromise even if a password is stolen.",
+    "relevant_sources": ["acsc_small_business_guide.pdf", "cisa_stop_think_connect.pdf"],
+    "in_knowledge_base": true
+  },
+  {
+    "id": "Q05",
+    "question": "How should sensitive data be handled and stored securely?",
+    "reference_answer": "Sensitive data should be encrypted at rest and in transit, access should be limited to those who need it (least privilege), and regular backups should be maintained in a separate secure location.",
+    "relevant_sources": ["nist_sp800_50.pdf", "acsc_small_business_guide.pdf"],
+    "in_knowledge_base": true
+  },
+  {
+    "id": "Q06",
+    "question": "What are common social engineering tactics used by attackers?",
+    "reference_answer": "Common tactics include pretexting (fabricating a scenario), baiting (offering something enticing), tailgating (following someone into a restricted area), and vishing (voice phishing over phone calls).",
+    "relevant_sources": ["cisa_stop_think_connect.pdf", "nist_sp800_50.pdf"],
+    "in_knowledge_base": true
+  },
+  {
+    "id": "Q07",
+    "question": "What is ransomware and how can organisations protect themselves against it?",
+    "reference_answer": "Ransomware is malware that encrypts victim files and demands payment for decryption. Protection includes regular offline backups, patching systems, restricting user privileges, and training employees to avoid suspicious links.",
+    "relevant_sources": ["acsc_small_business_guide.pdf", "cisa_stop_think_connect.pdf"],
+    "in_knowledge_base": true
+  },
+  {
+    "id": "Q08",
+    "question": "What should employees know about using public Wi-Fi safely?",
+    "reference_answer": "Employees should avoid accessing sensitive systems or data on public Wi-Fi. If necessary, they should use a VPN, verify the network name, and disable auto-connect features on their devices.",
+    "relevant_sources": ["cisa_stop_think_connect.pdf"],
+    "in_knowledge_base": true
+  },
+  {
+    "id": "Q09",
+    "question": "What is the recommended calorie intake for building muscle mass?",
+    "reference_answer": "NOT IN KNOWLEDGE BASE — This is a fitness/nutrition question outside the cybersecurity domain.",
+    "relevant_sources": [],
+    "in_knowledge_base": false
+  },
+  {
+    "id": "Q10",
+    "question": "What are the tax implications of a salary sacrifice arrangement in Australia?",
+    "reference_answer": "NOT IN KNOWLEDGE BASE — This is a financial/tax question outside the cybersecurity domain.",
+    "relevant_sources": [],
+    "in_knowledge_base": false
+  }
+]
